@@ -54,8 +54,8 @@ interface ProgressDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertDailyGoal(goal: DailyGoalEntity)
 
-    @Query("SELECT COUNT(*) FROM daily_goals WHERE lessonsCompleted >= lessonsTarget AND date >= :since ORDER BY date DESC")
-    suspend fun getStreakDays(since: String): Int
+    @Query("SELECT * FROM daily_goals WHERE lessonsCompleted >= lessonsTarget ORDER BY date DESC")
+    suspend fun getCompletedGoalDays(): List<DailyGoalEntity>
 
     // Exercise History
     @Insert

@@ -196,7 +196,9 @@ fun ExercisesScreen(
                         onSubmit = { viewModel.submitAnswer() },
                         onNext = { viewModel.nextExercise() },
                         onAddDragItem = { viewModel.addDragItem(it) },
-                        onRemoveDragItem = { viewModel.removeDragItem(it) }
+                        onRemoveDragItem = { viewModel.removeDragItem(it) },
+                        onSelectLeftMatch = { viewModel.selectLeftItem(it) },
+                        onSelectRightMatch = { viewModel.selectRightItem(it) }
                     )
                 }
             }
@@ -227,7 +229,9 @@ fun ExerciseContent(
     onSubmit: () -> Unit,
     onNext: () -> Unit,
     onAddDragItem: (String) -> Unit,
-    onRemoveDragItem: (Int) -> Unit
+    onRemoveDragItem: (Int) -> Unit,
+    onSelectLeftMatch: (Int) -> Unit,
+    onSelectRightMatch: (Int) -> Unit
 ) {
     LazyColumn(
         modifier = Modifier
@@ -310,9 +314,12 @@ fun ExerciseContent(
                     MatchTranslationExercise(
                         pairs = exercise.matchPairs ?: emptyList(),
                         matchedPairs = uiState.matchedPairs,
-                        selectedIndex = uiState.selectedMatchIndex,
+                        selectedLeftIndex = uiState.selectedLeftIndex,
+                        selectedRightIndex = uiState.selectedRightIndex,
                         isAnswered = uiState.isAnswered,
-                        levelColor = levelColor
+                        levelColor = levelColor,
+                        onSelectLeft = onSelectLeftMatch,
+                        onSelectRight = onSelectRightMatch
                     )
                 }
                 ExerciseType.DRAG_AND_DROP -> {
@@ -607,9 +614,12 @@ fun SentenceBuildingExercise(
 fun MatchTranslationExercise(
     pairs: List<Pair<String, String>>,
     matchedPairs: Set<Int>,
-    selectedIndex: Int,
+    selectedLeftIndex: Int,
+    selectedRightIndex: Int,
     isAnswered: Boolean,
-    levelColor: Color
+    levelColor: Color,
+    onSelectLeft: (Int) -> Unit,
+    onSelectRight: (Int) -> Unit
 ) {
     if (pairs.isEmpty()) return
 
@@ -623,14 +633,21 @@ fun MatchTranslationExercise(
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             pairs.forEachIndexed { index, pair ->
+                val isMatched = index in matchedPairs
+                val isSelected = index == selectedLeftIndex
                 Card(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable(enabled = !isAnswered && !isMatched) { onSelectLeft(index) },
                     shape = RoundedCornerShape(10.dp),
                     colors = CardDefaults.cardColors(
-                        containerColor = if (index in matchedPairs)
-                            CorrectGreenLight
-                        else MaterialTheme.colorScheme.surface
-                    )
+                        containerColor = when {
+                            isMatched -> CorrectGreenLight
+                            isSelected -> levelColor.copy(alpha = 0.15f)
+                            else -> MaterialTheme.colorScheme.surface
+                        }
+                    ),
+                    border = if (isSelected) androidx.compose.foundation.BorderStroke(2.dp, levelColor) else null
                 ) {
                     Text(
                         text = pair.first,
@@ -647,14 +664,21 @@ fun MatchTranslationExercise(
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             pairs.forEachIndexed { index, pair ->
+                val isMatched = index in matchedPairs
+                val isSelected = index == selectedRightIndex
                 Card(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable(enabled = !isAnswered && !isMatched) { onSelectRight(index) },
                     shape = RoundedCornerShape(10.dp),
                     colors = CardDefaults.cardColors(
-                        containerColor = if (index in matchedPairs)
-                            CorrectGreenLight
-                        else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
-                    )
+                        containerColor = when {
+                            isMatched -> CorrectGreenLight
+                            isSelected -> levelColor.copy(alpha = 0.15f)
+                            else -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
+                        }
+                    ),
+                    border = if (isSelected) androidx.compose.foundation.BorderStroke(2.dp, levelColor) else null
                 ) {
                     Text(
                         text = pair.second,

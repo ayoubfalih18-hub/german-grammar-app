@@ -176,10 +176,24 @@ class GrammarRepository(private val progressDao: ProgressDao) {
     }
 
     suspend fun getStreakDays(): Int {
-        val weekAgo = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(
-            Date(System.currentTimeMillis() - 7 * 24 * 60 * 60 * 1000)
-        )
-        return progressDao.getStreakDays(weekAgo)
+        val completedDays = progressDao.getCompletedGoalDays()
+        if (completedDays.isEmpty()) return 0
+        val dateFormat = SimpleDateFormat("yyyy-MM-dd", Locale.US)
+        val completedDates = completedDays.mapNotNull { runCatching { dateFormat.parse(it.date) }.getOrNull() }.toSet()
+        var streak = 0
+        val calendar = java.util.Calendar.getInstance()
+        // Start from today and go backwards
+        while (true) {
+            val dayStr = dateFormat.format(calendar.time)
+            val found = completedDates.any { dateFormat.format(it) == dayStr }
+            if (found) {
+                streak++
+                calendar.add(java.util.Calendar.DAY_OF_YEAR, -1)
+            } else {
+                break
+            }
+        }
+        return streak
     }
 
     // Recommendations

@@ -29,7 +29,8 @@ data class ExercisesUiState(
     val dragItems: List<String> = emptyList(),
     val selectedDragItems: List<String> = emptyList(),
     val matchedPairs: Set<Int> = emptySet(),
-    val selectedMatchIndex: Int = -1,
+    val selectedLeftIndex: Int = -1,
+    val selectedRightIndex: Int = -1,
     val startTime: Long = System.currentTimeMillis(),
     val isLoading: Boolean = true
 )
@@ -109,7 +110,7 @@ class ExercisesViewModel(
             }
             else -> {
                 answer.equals(exercise.correctAnswer, ignoreCase = true) ||
-                answer.equals(exercise.correctAnswer.replace("...", ""), ignoreCase = true)
+                answer.equals(exercise.correctAnswer.replace("...", " "), ignoreCase = true)
             }
         }
     }
@@ -133,7 +134,8 @@ class ExercisesViewModel(
             dragItems = nextExercise.dragItems?.shuffled() ?: emptyList(),
             selectedDragItems = emptyList(),
             matchedPairs = emptySet(),
-            selectedMatchIndex = -1
+            selectedLeftIndex = -1,
+            selectedRightIndex = -1
         )
     }
 
@@ -158,15 +160,39 @@ class ExercisesViewModel(
     }
 
     // Match translation
-    fun selectMatchItem(index: Int) {
+    fun selectLeftItem(index: Int) {
+        if (index in _uiState.value.matchedPairs) return
         val state = _uiState.value
-        if (state.selectedMatchIndex == -1) {
-            _uiState.value = state.copy(selectedMatchIndex = index)
-        } else {
-            _uiState.value = state.copy(
-                matchedPairs = state.matchedPairs + state.selectedMatchIndex + index,
-                selectedMatchIndex = -1
-            )
+        _uiState.value = state.copy(selectedLeftIndex = index)
+        tryMatchPair()
+    }
+
+    fun selectRightItem(index: Int) {
+        if (index in _uiState.value.matchedPairs) return
+        val state = _uiState.value
+        _uiState.value = state.copy(selectedRightIndex = index)
+        tryMatchPair()
+    }
+
+    private fun tryMatchPair() {
+        val state = _uiState.value
+        val left = state.selectedLeftIndex
+        val right = state.selectedRightIndex
+        if (left >= 0 && right >= 0) {
+            // Correct match only when left index == right index (same pair)
+            if (left == right) {
+                _uiState.value = state.copy(
+                    matchedPairs = state.matchedPairs + left,
+                    selectedLeftIndex = -1,
+                    selectedRightIndex = -1
+                )
+            } else {
+                // Wrong match - reset selections
+                _uiState.value = state.copy(
+                    selectedLeftIndex = -1,
+                    selectedRightIndex = -1
+                )
+            }
         }
     }
 
