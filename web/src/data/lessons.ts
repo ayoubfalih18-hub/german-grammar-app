@@ -650,4 +650,108 @@ A particularly controversial discussion is currently going on about the use of A
     tags: ["education", "technology"],
     sourceCredit: "Original text written for this site.",
   },
+
+  // ─────────────────── A1 · Deutsch-Meister Core lesson ───────────────────
+  // Generated under the "Deutsch-Meister Core" content schema: full vocabulary
+  // entries with article + plural + example, a roleplay scenario with
+  // evaluation targets, and a compound-noun breakdown.
+  {
+    id: "a1-greetings",
+    level: "A1",
+    title: "Hallo, ich heiße Mia",
+    titleEn: "Hello, my name is Mia",
+    summary:
+      "Greetings and basic introductions. Grammar focus: present tense of sein and heißen.",
+    text: `Hallo! Ich heiße Mia. Ich bin zwanzig Jahre alt. Ich komme aus Berlin. Berlin ist eine Stadt in Deutschland. Ich wohne jetzt in München. Das ist auch eine Stadt in Deutschland. Mein Freund heißt Tom. Tom ist auch zwanzig. Er kommt aus Hamburg. Er wohnt jetzt in München. Wir lernen zusammen Deutsch. Wir sind Studenten. Heute ist Montag. Heute ist mein erster Tag in der Schule. Die Schule heißt Sprachschule Berlin. Meine Lehrerin heißt Frau Müller. Sie ist sehr nett. Ich sage: "Guten Tag, Frau Müller!" Frau Müller sagt: "Hallo Mia! Willkommen!" Das ist schön. Ich freue mich sehr darauf.`,
+    translation: `Hello! My name is Mia. I am twenty years old. I come from Berlin. Berlin is a city in Germany. I live in Munich now. That is also a city in Germany. My friend is called Tom. Tom is also twenty. He comes from Hamburg. He lives in Munich now. We learn German together. We are students. Today is Monday. Today is my first day at school. The school is called Sprachschule Berlin. My teacher's name is Frau Müller. She is very nice. I say: "Good day, Frau Müller!" Frau Müller says: "Hello Mia! Welcome!" That is nice. I'm really looking forward to it.`,
+    grammarFocus: ["sein (present)", "heißen (present)"],
+    vocabulary: [
+      { de: "der Name", en: "name", article: "der", plural: "Namen", example: "Mein Name ist Mia." },
+      { de: "der Vorname", en: "first name", article: "der", plural: "Vornamen", example: "Mein Vorname ist Anna." },
+      { de: "die Familie", en: "family", article: "die", plural: "Familien", example: "Meine Familie ist groß." },
+      { de: "der Tag", en: "day", article: "der", plural: "Tage", example: "Guten Tag!" },
+      { de: "das Land", en: "country", article: "das", plural: "Länder", example: "Aus welchem Land kommst du?" },
+      { de: "die Stadt", en: "city", article: "die", plural: "Städte", example: "Ich wohne in einer Stadt." },
+      { de: "der Freund", en: "friend (m)", article: "der", plural: "Freunde", example: "Das ist mein Freund." },
+      { de: "die Frau", en: "woman", article: "die", plural: "Frauen", example: "Die Frau heißt Anna." },
+      { de: "der Mann", en: "man", article: "der", plural: "Männer", example: "Der Mann heißt Peter." },
+      { de: "das Kind", en: "child", article: "das", plural: "Kinder", example: "Das Kind ist drei Jahre alt." },
+      { de: "heißen", en: "to be called", example: "Ich heiße Mia." },
+      { de: "sein", en: "to be", example: "Ich bin zwanzig Jahre alt." },
+      { de: "kommen", en: "to come", example: "Ich komme aus Berlin." },
+      { de: "wohnen", en: "to live", example: "Ich wohne in München." },
+      { de: "hallo", en: "hello", example: "Hallo, ich heiße Mia." },
+    ],
+    exercises: [
+      {
+        id: "q1",
+        kind: "multiple_choice",
+        question: "Wie heißt die junge Frau in dem Text?",
+        options: ["Anna", "Mia", "Frau Müller", "Tom"],
+        correctIndex: 1,
+      },
+      {
+        id: "q2",
+        kind: "multiple_choice",
+        question: "Woher kommt Tom?",
+        options: ["Aus Berlin", "Aus München", "Aus Hamburg", "Aus Köln"],
+        correctIndex: 2,
+      },
+      {
+        id: "q3",
+        kind: "multiple_choice",
+        question: "Wer ist Frau Müller?",
+        options: ["Mias Mutter", "Mias Freundin", "Die Lehrerin", "Die Verkäuferin"],
+        correctIndex: 2,
+        explanation: "Frau Müller ist die Lehrerin an der Sprachschule.",
+      },
+      {
+        id: "q4",
+        kind: "fill_blank",
+        sentence: "Ich ___ aus Berlin.",
+        answer: "komme",
+        hint: "Verb \"kommen\", erste Person Singular.",
+      },
+    ],
+    roleplays: [
+      {
+        id: "rp1",
+        title: "Im Café kennenlernen",
+        context: "Du sitzt im Café in München. Jemand setzt sich neben dich und beginnt ein Gespräch.",
+        userRole: "Eine neue Studentin in München",
+        aiRole: "Eine freundliche Fremde im Café",
+        script: [
+          { speaker: "Stranger", germanText: "Hallo! Ich heiße Anna. Wie heißt du?", englishTranslation: "Hello! My name is Anna. What's your name?" },
+          { speaker: "User", germanText: "Hallo Anna, ich heiße [Name].", englishTranslation: "Hello Anna, my name is [Name]." },
+          { speaker: "Stranger", germanText: "Freut mich. Woher kommst du?", englishTranslation: "Nice to meet you. Where are you from?" },
+          { speaker: "User", germanText: "Ich komme aus [Land].", englishTranslation: "I'm from [country]." },
+          { speaker: "Stranger", germanText: "Und wo wohnst du jetzt?", englishTranslation: "And where do you live now?" },
+          { speaker: "User", germanText: "Ich wohne in München.", englishTranslation: "I live in Munich." },
+          { speaker: "Stranger", germanText: "Schön, ich auch! Bist du Studentin?", englishTranslation: "Nice, me too! Are you a student?" },
+          { speaker: "User", germanText: "Ja, ich bin Studentin. Und du?", englishTranslation: "Yes, I'm a student. And you?" },
+          { speaker: "Stranger", germanText: "Ich bin auch Studentin. Bis bald, [Name]!", englishTranslation: "I'm also a student. See you soon, [Name]!" },
+        ],
+        evaluationTargets: [
+          "Greet correctly (\"Hallo\" / \"Guten Tag\")",
+          "Say your name with heißen or sein",
+          "Use kommen + aus + country",
+          "Use wohnen + in + city",
+        ],
+      },
+    ],
+    compoundNouns: [
+      {
+        compoundWord: "das Wörterbuch",
+        part1: "Wörter",
+        part1Meaning: "words (plural of \"Wort\")",
+        part2: "Buch",
+        part2Meaning: "book",
+        combinedLogic:
+          "A \"book of words\" — a book that lists words and their meanings, i.e., a dictionary. In a German compound noun the gender always comes from the LAST element: das Buch is neuter, therefore the whole compound is das Wörterbuch.",
+      },
+    ],
+    tags: ["greetings", "introductions", "sein", "heißen"],
+    sourceCredit:
+      "Generated under the Deutsch-Meister Core schema — strictly A1 vocabulary and grammar.",
+  },
 ];

@@ -112,6 +112,16 @@ export default function LessonPage() {
             {lesson.titleEn} · {lesson.tags.join(" · ")}
           </div>
           {lesson.summary}
+          {lesson.grammarFocus && lesson.grammarFocus.length > 0 && (
+            <div className="grammar-focus">
+              <span className="grammar-focus-label">Grammar focus:</span>
+              {lesson.grammarFocus.map((g) => (
+                <span className="grammar-pill" key={g}>
+                  {g}
+                </span>
+              ))}
+            </div>
+          )}
         </div>
 
         <h2 className="section-title">Text</h2>
@@ -145,18 +155,108 @@ export default function LessonPage() {
         <div className="vocab-table">
           {lesson.vocabulary.map((v, i) => (
             <div className="vocab-row" key={i}>
-              <span className="vocab-de">{v.de}</span>
+              <div className="vocab-main">
+                <span className="vocab-de">{v.de}</span>
+                {v.plural && v.plural !== "—" && (
+                  <span className="vocab-plural">pl. {v.plural}</span>
+                )}
+              </div>
               <span className="vocab-en">{v.en}</span>
+              <span className="vocab-example">{v.example ?? ""}</span>
               <button
                 className="vocab-listen"
                 aria-label={`Hear ${v.de}`}
-                onClick={() => speakGerman(v.de)}
+                onClick={() => speakGerman(v.example ?? v.de)}
               >
                 <SpeakerIcon width={18} height={18} />
               </button>
             </div>
           ))}
         </div>
+
+        {lesson.roleplays && lesson.roleplays.length > 0 && (
+          <>
+            <h2 className="section-title">Roleplay</h2>
+            {lesson.roleplays.map((rp) => (
+              <article className="roleplay" key={rp.id}>
+                <header className="roleplay-head">
+                  <span className="roleplay-title">{rp.title}</span>
+                  <span className="roleplay-roles">
+                    You: {rp.userRole} · Partner: {rp.aiRole}
+                  </span>
+                </header>
+                <p className="roleplay-context">{rp.context}</p>
+                <div className="roleplay-script">
+                  {rp.script.map((line, i) => (
+                    <div
+                      key={i}
+                      className={`bubble bubble-${line.speaker.toLowerCase()}`}
+                    >
+                      <div className="bubble-speaker">{line.speaker}</div>
+                      <div className="bubble-de">
+                        {line.germanText}
+                        <button
+                          className="bubble-listen"
+                          aria-label={`Hear ${line.germanText}`}
+                          onClick={() => speakGerman(line.germanText)}
+                        >
+                          <SpeakerIcon width={14} height={14} />
+                        </button>
+                      </div>
+                      <div className="bubble-en">
+                        {line.englishTranslation}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <div className="roleplay-targets">
+                  <div className="roleplay-targets-title">
+                    The tutor evaluates you on:
+                  </div>
+                  <ul>
+                    {rp.evaluationTargets.map((t) => (
+                      <li key={t}>{t}</li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            ))}
+          </>
+        )}
+
+        {lesson.compoundNouns && lesson.compoundNouns.length > 0 && (
+          <>
+            <h2 className="section-title">Compound nouns</h2>
+            {lesson.compoundNouns.map((cn) => (
+              <article className="compound-card" key={cn.compoundWord}>
+                <div className="compound-word">
+                  <button
+                    className="compound-listen"
+                    aria-label={`Hear ${cn.compoundWord}`}
+                    onClick={() => speakGerman(cn.compoundWord)}
+                  >
+                    <SpeakerIcon width={16} height={16} />
+                  </button>
+                  {cn.compoundWord}
+                </div>
+                <div className="compound-split">
+                  <div className="compound-part">
+                    <div className="compound-part-de">{cn.part1}</div>
+                    <div className="compound-part-en">{cn.part1Meaning}</div>
+                  </div>
+                  <div className="compound-plus" aria-hidden>
+                    +
+                  </div>
+                  <div className="compound-part">
+                    <div className="compound-part-de">{cn.part2}</div>
+                    <div className="compound-part-en">{cn.part2Meaning}</div>
+                  </div>
+                </div>
+                <p className="compound-logic">{cn.combinedLogic}</p>
+              </article>
+            ))}
+          </>
+        )}
 
         <h2 className="section-title" id={`exercises-${lesson.id}`}>
           Exercises

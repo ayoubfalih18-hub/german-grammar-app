@@ -4,7 +4,7 @@ import { LESSONS } from "../data/lessons";
 import LessonCard from "../components/LessonCard";
 import type { CefrLevel } from "../types";
 
-const LEVEL_OPTIONS: Array<CefrLevel | "All"> = ["All", "A1", "A2", "B1", "B2"];
+const LEVEL_OPTIONS: Array<CefrLevel | "All"> = ["All", "A1", "A2", "B1", "B2", "C1"];
 
 export default function HomePage() {
   const [params, setParams] = useSearchParams();

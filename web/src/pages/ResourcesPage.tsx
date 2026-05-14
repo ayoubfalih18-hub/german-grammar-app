@@ -3,7 +3,7 @@ import { RESOURCES } from "../data/resources";
 import { ExternalIcon } from "../components/Icons";
 import type { CefrLevel } from "../types";
 
-const LEVELS: Array<CefrLevel | "All"> = ["All", "A1", "A2", "B1", "B2"];
+const LEVELS: Array<CefrLevel | "All"> = ["All", "A1", "A2", "B1", "B2", "C1"];
 
 export default function ResourcesPage() {
   const [level, setLevel] = useState<CefrLevel | "All">("All");

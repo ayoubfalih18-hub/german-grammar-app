@@ -2,11 +2,13 @@ import { useState, type ReactNode } from "react";
 import { Link, NavLink, useNavigate, useSearchParams } from "react-router-dom";
 import {
   BookIcon,
+  ChatIcon,
   CompassIcon,
   HomeIcon,
   InfoIcon,
   MenuIcon,
   PlayIcon,
+  RouteIcon,
   SearchIcon,
   VoiceIcon,
 } from "./Icons";
@@ -15,11 +17,12 @@ interface LayoutProps {
   children: ReactNode;
 }
 
-const LEVELS: Array<{ key: "A1" | "A2" | "B1" | "B2"; label: string }> = [
+const LEVELS: Array<{ key: "A1" | "A2" | "B1" | "B2" | "C1"; label: string }> = [
   { key: "A1", label: "A1 – Beginner" },
   { key: "A2", label: "A2 – Elementary" },
   { key: "B1", label: "B1 – Intermediate" },
   { key: "B2", label: "B2 – Upper Int." },
+  { key: "C1", label: "C1 – Advanced" },
 ];
 
 export default function Layout({ children }: LayoutProps) {
@@ -99,6 +102,18 @@ export default function Layout({ children }: LayoutProps) {
               to="/lessons"
               icon={<BookIcon />}
               label="Reading"
+              end={false}
+            />
+            <SidebarLink
+              to="/curriculum"
+              icon={<RouteIcon />}
+              label="Curriculum"
+              end={false}
+            />
+            <SidebarLink
+              to="/tutor"
+              icon={<ChatIcon />}
+              label="Tutor"
               end={false}
             />
             <SidebarLink
