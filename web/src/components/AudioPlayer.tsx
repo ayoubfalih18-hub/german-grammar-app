@@ -29,6 +29,10 @@ export default function AudioPlayer({
   const [rate, setRate] = useState(0.95);
   const [autoStop, setAutoStop] = useState(false);
   const cancelledRef = useRef(false);
+  // Refs mirror the latest rate/autoStop so async callbacks (onEnd, setTimeout)
+  // never read a stale value captured in an earlier render's closure.
+  const rateRef = useRef(rate);
+  const autoStopRef = useRef(autoStop);
 
   const totalWords = useMemo(
     () => text.trim().split(/\s+/).filter(Boolean).length,
@@ -48,6 +52,14 @@ export default function AudioPlayer({
   }, []);
 
   useEffect(() => {
+    rateRef.current = rate;
+  }, [rate]);
+
+  useEffect(() => {
+    autoStopRef.current = autoStop;
+  }, [autoStop]);
+
+  useEffect(() => {
     onSentenceChange?.(currentIdx);
   }, [currentIdx, onSentenceChange]);
 
@@ -64,10 +76,10 @@ export default function AudioPlayer({
     }
     setCurrentIdx(idx);
     speakGerman(sentences[idx], {
-      rate,
+      rate: rateRef.current,
       onEnd: () => {
         if (cancelledRef.current) return;
-        if (autoStop) {
+        if (autoStopRef.current) {
           setPlaying(false);
           return;
         }
@@ -90,8 +102,12 @@ export default function AudioPlayer({
   }
 
   function handleRate() {
-    const nextRate = rate >= 1.2 ? 0.7 : rate + 0.15;
-    setRate(Number(nextRate.toFixed(2)));
+    const nextRate = rate >= 1.2 ? 0.7 : Number((rate + 0.15).toFixed(2));
+    // Sync ref synchronously so the scheduled speakSentence below (and the
+    // re-render's speakGerman call) uses the new rate even if React hasn't
+    // flushed state yet.
+    rateRef.current = nextRate;
+    setRate(nextRate);
     if (playing) {
       stopSpeaking();
       setPlaying(false);

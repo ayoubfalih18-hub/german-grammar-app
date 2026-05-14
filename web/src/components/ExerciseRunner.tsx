@@ -33,11 +33,13 @@ export default function ExerciseRunner({
   );
 
   function updateAnswer(id: string, next: AnswerState, correct: boolean) {
-    setAnswers((prev) => {
-      if (prev[id]?.status !== "unanswered") return prev;
-      recordExerciseResult(lessonId, correct, total);
-      return { ...prev, [id]: next };
-    });
+    // Guard against double-answering and against React StrictMode double-invoking
+    // the setState updater (which would otherwise call recordExerciseResult twice).
+    if (answers[id]?.status !== "unanswered") return;
+    recordExerciseResult(lessonId, correct, total);
+    setAnswers((prev) =>
+      prev[id]?.status !== "unanswered" ? prev : { ...prev, [id]: next },
+    );
   }
 
   return (
