@@ -64,6 +64,34 @@ export default function Layout({ children }: LayoutProps) {
           </Link>
         </div>
 
+        <nav className="nav-tabs" aria-label="Primary">
+          <NavLink
+            to="/"
+            end
+            className={({ isActive }) => `nav-tab${isActive ? " active" : ""}`}
+          >
+            Watch
+          </NavLink>
+          <NavLink
+            to="/curriculum"
+            className={({ isActive }) => `nav-tab${isActive ? " active" : ""}`}
+          >
+            Curriculum
+          </NavLink>
+          <NavLink
+            to="/tutor"
+            className={({ isActive }) => `nav-tab${isActive ? " active" : ""}`}
+          >
+            Tutor
+          </NavLink>
+          <NavLink
+            to="/resources"
+            className={({ isActive }) => `nav-tab${isActive ? " active" : ""}`}
+          >
+            Resources
+          </NavLink>
+        </nav>
+
         <div className="topbar-center">
           <form className="search" onSubmit={submitSearch}>
             <input

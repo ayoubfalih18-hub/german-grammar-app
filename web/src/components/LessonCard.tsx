@@ -38,15 +38,9 @@ export default function LessonCard({ lesson, variant = "grid" }: LessonCardProps
         <span className="thumb-duration">{duration}</span>
       </div>
       <div className="card-meta">
-        <div className="card-avatar" aria-hidden>
-          DT
-        </div>
         <div className="card-info">
           <div className="card-title">{lesson.titleEn}</div>
-          <div className="card-sub">DeutschTube · {words} words</div>
-          <div className="card-meta-line">
-            {lesson.exercises.length} exercises · {lesson.tags.slice(0, 2).join(", ")}
-          </div>
+          <div className="card-sub">{words} words · {lesson.exercises.length} exercises</div>
         </div>
       </div>
     </Link>
